@@ -1,9 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/live", label: "Live" },
-  { href: "/live", label: "Leaderboard" },
+  { href: "/live", label: "Live", active: false },
+  { href: "/live", label: "Leaderboard", active: true },
   { href: "/teams", label: "Teams" },
   { href: "/matches", label: "Matches" },
   { href: "/history", label: "History" },
@@ -22,9 +24,9 @@ export function NavBar() {
         </Link>
         <nav className="flex items-center gap-0.5 overflow-x-auto text-xs font-bold uppercase tracking-[.12em] text-white/55 sm:gap-2 sm:text-sm">
           {links.map((item) => {
-            const isActive = item.label === "Leaderboard" ? pathname === "/live" : item.label === "Live" ? false : pathname === item.href || pathname.startsWith(item.href + "/");
+            const isActive = item.active === false ? false : pathname === item.href || pathname.startsWith(item.href + "/");
             return (
-            <Link key={item.label} href={item.href} aria-current={isActive ? "page" : undefined} className={`whitespace-nowrap rounded-lg border px-3 py-2.5 transition-all duration-300 hover:border-red-500/20 hover:bg-red-500/[0.10] hover:text-white ${isActive ? "border-red-500/25 bg-red-500/[0.09] text-red-200 shadow-[0_0_18px_rgba(239,48,56,.10)]" : "border-transparent"}`}>
+            <Link key={item.label} href={item.href} aria-current={isActive ? "page" : undefined} className={`whitespace-nowrap rounded-lg border px-3 py-2.5 transition-all duration-300 hover:border-red-500/20 hover:bg-red-500/[0.10] hover:text-white ${isActive ? "border-red-500/35 bg-red-500/[0.12] text-red-200 shadow-[0_0_22px_rgba(239,48,56,.16)]" : "border-transparent text-white/55"}`}>
               {item.label === "Live" && <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-red-500 align-middle shadow-[0_0_10px_rgba(239,68,68,.9)]" />}
               {item.label}
             </Link>
