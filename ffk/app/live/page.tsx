@@ -13,7 +13,7 @@ function LiveContent() {
   const override = searchParams.get("t");
   const { id: currentId } = useCurrentTournamentId();
   const id = override || currentId;
-  const { tournament, leaderboard, status, lastChange } = useLiveTournament(id);
+  const { tournament, leaderboard, matches, results, status, lastChange } = useLiveTournament(id);
 
   return (
     <div className="min-h-screen">
@@ -31,7 +31,7 @@ function LiveContent() {
 
         <div className="mt-6">
           <h2 className="font-display text-lg font-semibold text-white/70 mb-3">LIVE POINTS TABLE</h2>
-          <LeaderboardTable rows={leaderboard} />
+          <LeaderboardTable rows={leaderboard} matches={matches} results={results} />
         </div>
       </div>
 
