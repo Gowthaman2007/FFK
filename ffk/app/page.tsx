@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { NavBar } from "@/components/NavBar";
 import { LiveBadge } from "@/components/LiveBadge";
@@ -21,6 +21,24 @@ function CrosshairIcon({ size = 17 }: { size?: number }) {
 
 export default function HomePage() {
   const [showIntro, setShowIntro] = useState(true);
+  const introCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (introCloseTimer.current) clearTimeout(introCloseTimer.current);
+    };
+  }, []);
+
+  const handleIntroEnded = () => {
+    if (introCloseTimer.current) clearTimeout(introCloseTimer.current);
+    introCloseTimer.current = setTimeout(() => setShowIntro(false), 2000);
+  };
+
+  const skipIntro = () => {
+    if (introCloseTimer.current) clearTimeout(introCloseTimer.current);
+    setShowIntro(false);
+  };
+
   const { id, loading } = useCurrentTournamentId();
   const { tournament, teams, matches, leaderboard, status } = useLiveTournament(id);
   const leader = leaderboard[0];
@@ -32,10 +50,20 @@ export default function HomePage() {
     <main className="min-h-screen overflow-hidden">
       {showIntro && (
         <div className="fixed inset-0 z-[9999] bg-black">
-          <video autoPlay muted playsInline onEnded={() => setShowIntro(false)} onError={() => setShowIntro(false)} className="absolute inset-0 h-full w-full object-cover">
-            <source src="/ffk-intro.mp4" type="video/mp4" />
-          </video>
-          <button onClick={() => setShowIntro(false)} className="absolute bottom-6 right-6 z-10 rounded-full border border-white/20 bg-black/60 px-5 py-2.5 text-xs font-bold tracking-[.18em] text-white/80 backdrop-blur-xl hover:border-red-400/60 hover:text-white">
+          <div className="absolute inset-0 flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-black">
+            <video
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              onEnded={handleIntroEnded}
+              onError={skipIntro}
+              className="h-full w-full object-contain"
+            >
+              <source src="/ffk-intro.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <button onClick={skipIntro} className="absolute bottom-6 right-6 z-10 rounded-full border border-white/20 bg-black/60 px-5 py-2.5 text-xs font-bold tracking-[.18em] text-white/80 backdrop-blur-xl hover:border-red-400/60 hover:text-white">
             SKIP INTRO ↗
           </button>
         </div>
