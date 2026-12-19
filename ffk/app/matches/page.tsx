@@ -31,9 +31,9 @@ export default function MatchesPage() {
           <div className="relative flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-500/[.07] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-red-300"><span className="h-1.5 w-1.5 rounded-full bg-red-400 shadow-[0_0_10px_#ef3038]" /> FFK WARS / Match centre</div>
-              <p className="text-[10px] font-bold uppercase tracking-[.28em] text-white/35">Every round. Every result. Every point.</p>
-              <h1 className="mt-2 font-display text-4xl font-black uppercase tracking-tight sm:text-5xl">Match <span className="text-gradient">Arena.</span></h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-white/50">{tournament?.name ?? "Tournament match results and standings"} — explore each match to see team placements, eliminations and points earned.</p>
+              <p className="text-[10px] font-bold uppercase tracking-[.28em] text-white/35">Official tournament / match centre.</p>
+              <h1 className="mt-2 font-display text-4xl font-black uppercase tracking-tight sm:text-5xl">{tournament?.name ?? "Match Arena"}</h1>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-white/50">Every round. Every result. Every point. Explore each match to see team placements, eliminations and points earned.</p>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:min-w-[270px]">
               {[{label:"Total matches",value:matches.length},{label:"Completed",value:completed},{label:"Total eliminations",value:totalKills},{label:"Points awarded",value:totalPoints}].map((stat,index)=><motion.div key={stat.label} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.12+index*.07}} className="rounded-xl border border-white/[.07] bg-black/35 p-3"><div className="font-display text-2xl font-black text-white">{stat.value}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[.13em] text-white/35">{stat.label}</div></motion.div>)}
