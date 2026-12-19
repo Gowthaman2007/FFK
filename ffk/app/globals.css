@@ -372,3 +372,71 @@ input:focus, select:focus, textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   .ffk-cursor, .ffk-cursor * { animation: none !important; transition: none !important; }
 }
+
+
+/* FFK WARS cursor v2 — sharp red/silver pointer with a restrained motion trail. */
+@media (pointer: fine) {
+  .ffk-cursor {
+    width: 30px !important;
+    height: 38px !important;
+    margin: 0;
+    z-index: 2147483001;
+  }
+  .ffk-cursor__ring { display: none; }
+  .ffk-cursor__arrow {
+    position: absolute; inset: 0; width: 30px; height: 38px;
+    filter: drop-shadow(0 0 5px rgba(210,11,32,.72));
+    transition: opacity .12s ease, transform .16s ease;
+  }
+  .ffk-cursor__arrow svg { display:block; width:100%; height:100%; }
+  .ffk-cursor__dot {
+    width: 4px; height: 4px; left: 3px; top: 2px;
+    background:#ff263d; box-shadow:0 0 8px #e1192f;
+  }
+  .ffk-cursor__hand, .ffk-cursor__text, .ffk-cursor__precision {
+    display:none; position:absolute; inset:0; text-align:center;
+    color:#fff; text-shadow:0 0 9px #e1192f;
+  }
+  .ffk-cursor.is-hand .ffk-cursor__arrow { opacity:0; }
+  .ffk-cursor.is-hand .ffk-cursor__hand {
+    display:block; font:700 25px/34px Inter,sans-serif;
+  }
+  .ffk-cursor.is-text { width:18px !important; height:30px !important; }
+  .ffk-cursor.is-text .ffk-cursor__arrow { display:none; }
+  .ffk-cursor.is-text .ffk-cursor__text {
+    display:block; font:600 25px/30px Inter,sans-serif;
+  }
+  .ffk-cursor.is-text .ffk-cursor__dot { display:none; }
+  .ffk-cursor.is-precision .ffk-cursor__arrow { display:none; }
+  .ffk-cursor.is-precision .ffk-cursor__precision {
+    display:block; font:300 34px/34px Inter,sans-serif;
+  }
+  .ffk-cursor.is-wait .ffk-cursor__arrow { opacity:0; }
+  .ffk-cursor.is-wait .ffk-cursor__wait {
+    display:block; inset:5px; border:2px solid rgba(255,255,255,.75);
+    border-top-color:#e1192f; border-radius:50%;
+    animation:ffkCursorSpin .65s linear infinite;
+  }
+  .ffk-cursor.is-down { transform-origin:top left; }
+  .ffk-cursor.is-down .ffk-cursor__arrow { transform:scale(.84); }
+  .ffk-cursor-trail {
+    position:fixed; top:0; left:0; width:9px; height:9px;
+    z-index:2147482999; pointer-events:none; opacity:0;
+    border-radius:50%; background:rgba(225,25,47,.72);
+    box-shadow:0 0 13px rgba(225,25,47,.42);
+    will-change:transform,opacity;
+    transition:opacity .16s ease;
+  }
+  .ffk-cursor-trail:nth-of-type(1) { width:8px;height:8px; }
+  .ffk-cursor-trail:nth-of-type(2) { width:7px;height:7px;opacity:.8; }
+  .ffk-cursor-trail:nth-of-type(3) { width:6px;height:6px;opacity:.6; }
+  .ffk-cursor-trail:nth-of-type(4) { width:5px;height:5px;opacity:.42; }
+  .ffk-cursor-trail:nth-of-type(5) { width:4px;height:4px;opacity:.25; }
+  .ffk-cursor-trail.is-visible { opacity:1; }
+}
+@media (pointer: coarse) {
+  .ffk-cursor, .ffk-cursor-trail { display:none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ffk-cursor-trail { display:none !important; }
+}
