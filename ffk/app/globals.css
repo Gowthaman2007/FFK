@@ -265,9 +265,9 @@ input:focus, select:focus, textarea:focus {
   transform: translateY(-2px);
   filter: none;
 }
-.glass > *, .ffk-card > *,
-:where(div,section,article,aside)[class*="rounded-"][class*="border"] > * {
-  position: relative;
+/* Keep decorative absolute layers absolute; only lift normal content above the glow. */
+.glass > :not(.absolute), .ffk-card > :not(.absolute),
+:where(div,section,article,aside)[class*="rounded-"][class*="border"] > :not(.absolute) {
   z-index: 1;
 }
 @media (hover: none) {
