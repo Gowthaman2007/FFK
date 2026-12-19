@@ -118,25 +118,25 @@ input:focus, select:focus, textarea:focus { border-color: rgba(239,48,56,.58); b
 @media(prefers-reduced-motion:reduce){.ffk-card::after,.glass::after{animation:none!important;transition:none!important}}
 
 
-/* Exact FFK reference palette: warm dark red upper surface fading into AMOLED black */
+/* FFK restrained palette: AMOLED black first, with only a subtle dark-red tint */
 :root{
-  --ffk-card-top:#241216;
-  --ffk-card-mid:#1a1014;
-  --ffk-card-bottom:#0d0c0f;
-  --ffk-card-border:rgba(105,39,49,.42);
-  --ffk-card-glow:rgba(220,35,52,.19);
+  --ffk-card-top:#171114;
+  --ffk-card-mid:#101014;
+  --ffk-card-bottom:#08090c;
+  --ffk-card-border:rgba(116,48,57,.25);
+  --ffk-card-glow:rgba(180,32,46,.11);
 }
 :where(div,section,article,aside)[class*="rounded-"][class*="border"]{
   background-color:var(--ffk-card-bottom);
-  background-image:linear-gradient(155deg,var(--ffk-card-top) 0%,var(--ffk-card-mid) 46%,var(--ffk-card-bottom) 100%);
+  background-image:linear-gradient(155deg,var(--ffk-card-top) 0%,var(--ffk-card-mid) 43%,var(--ffk-card-bottom) 100%);
   border-color:var(--ffk-card-border);
-  box-shadow:0 12px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,120,130,.055);
+  box-shadow:0 12px 34px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.035);
   transition:background-color .32s ease,background-image .32s ease,border-color .32s ease,box-shadow .32s ease,filter .32s ease,transform .32s cubic-bezier(.2,.8,.2,1);
 }
 :where(div,section,article,aside)[class*="rounded-"][class*="border"]:hover{
-  border-color:rgba(156,48,60,.58);
-  box-shadow:0 17px 42px rgba(0,0,0,.42),0 0 22px var(--ffk-card-glow),inset 0 1px 0 rgba(255,130,140,.075);
-  filter:brightness(1.055);
+  border-color:rgba(143,51,62,.38);
+  box-shadow:0 17px 42px rgba(0,0,0,.48),0 0 18px var(--ffk-card-glow),inset 0 1px 0 rgba(255,255,255,.05);
+  filter:brightness(1.035);
 }
 /* Keep controls and navigation distinct from the card treatment */
 :where(button,input,select,textarea,a)[class*="rounded-"][class*="border"]{background-image:none}
