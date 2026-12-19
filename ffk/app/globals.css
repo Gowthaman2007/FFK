@@ -282,3 +282,93 @@ input:focus, select:focus, textarea:focus {
     transition: none !important;
   }
 }
+
+ 
+/* FFK custom desktop cursor: default, clickable hand, text I-beam and busy/reload state. */
+@media (pointer: fine) {
+  html, body, body * { cursor: none !important; }
+  .ffk-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483000;
+    width: 34px;
+    height: 34px;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity .16s ease;
+  }
+  .ffk-cursor.is-visible { opacity: 1; }
+  .ffk-cursor__ring {
+    position: absolute;
+    inset: 1px;
+    border: 1.5px solid rgba(225, 25, 47, .92);
+    border-radius: 50%;
+    background: rgba(8, 4, 6, .18);
+    box-shadow: 0 0 12px rgba(210, 11, 32, .20), inset 0 0 8px rgba(210, 11, 32, .08);
+    transition: width .18s ease, height .18s ease, inset .18s ease, border-radius .18s ease, background .18s ease;
+  }
+  .ffk-cursor__dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    left: 14.5px;
+    top: 14.5px;
+    border-radius: 50%;
+    background: #f3dadd;
+    box-shadow: 0 0 8px rgba(210, 11, 32, .65);
+  }
+  .ffk-cursor__text, .ffk-cursor__hand, .ffk-cursor__wait { display: none; }
+  .ffk-cursor.is-hand .ffk-cursor__ring {
+    inset: -4px;
+    border-width: 1px;
+    background: rgba(210, 11, 32, .13);
+    box-shadow: 0 0 18px rgba(210, 11, 32, .30);
+  }
+  .ffk-cursor__hand {
+    position: absolute;
+    inset: -3px 0 0;
+    color: #fff;
+    font: 700 19px/34px Inter, sans-serif;
+    text-align: center;
+    text-shadow: 0 1px 8px #d20b20;
+  }
+  .ffk-cursor.is-hand .ffk-cursor__hand { display: block; }
+  .ffk-cursor.is-hand .ffk-cursor__dot { display: none; }
+  .ffk-cursor.is-text { width: 18px; height: 30px; }
+  .ffk-cursor.is-text .ffk-cursor__ring {
+    inset: 1px 7px;
+    border: 1px solid rgba(238, 220, 223, .9);
+    border-radius: 3px;
+    background: rgba(210, 11, 32, .10);
+  }
+  .ffk-cursor__text {
+    position: absolute;
+    inset: 0;
+    color: #fff;
+    font: 600 17px/30px Inter, sans-serif;
+    text-align: center;
+  }
+  .ffk-cursor.is-text .ffk-cursor__text { display: block; }
+  .ffk-cursor.is-text .ffk-cursor__dot { display: none; }
+  .ffk-cursor.is-wait .ffk-cursor__ring {
+    border-top-color: transparent;
+    animation: ffkCursorSpin .65s linear infinite;
+  }
+  .ffk-cursor__wait {
+    position: absolute;
+    inset: 9px;
+    border: 1.5px solid rgba(255,255,255,.65);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: ffkCursorSpin .8s linear infinite;
+  }
+  .ffk-cursor.is-wait .ffk-cursor__wait { display: block; }
+  .ffk-cursor.is-wait .ffk-cursor__dot { display: none; }
+  .ffk-cursor.is-down .ffk-cursor__ring { transform: scale(.78); background: rgba(210,11,32,.22); }
+}
+@keyframes ffkCursorSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ffk-cursor, .ffk-cursor * { animation: none !important; transition: none !important; }
+}
