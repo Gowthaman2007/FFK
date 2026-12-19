@@ -56,3 +56,12 @@ input:focus, select:focus, textarea:focus { border-color: rgba(239,48,56,.58); b
 .ffk-live-glow { animation: ffkGlow 2.2s ease-in-out infinite; }
 @media (max-width: 640px) { body::before { background-size: 32px 32px; } .glass { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; } }
+
+/* Signature FFK top-four leaderboard treatments */
+.ffk-rank-1{background:linear-gradient(105deg,rgba(239,48,56,.19),rgba(197,204,213,.055) 48%,rgba(239,48,56,.035));box-shadow:inset 3px 0 #ef3038,inset 0 1px rgba(255,255,255,.12),0 0 24px rgba(239,48,56,.075);background-size:180% 100%;animation:ffkRankSweep 5s ease-in-out infinite}
+.ffk-rank-2{background:linear-gradient(105deg,rgba(197,204,213,.14),rgba(255,255,255,.025) 52%,rgba(239,48,56,.035));box-shadow:inset 3px 0 rgba(197,204,213,.78),inset 0 1px rgba(255,255,255,.09)}
+.ffk-rank-3{background:linear-gradient(105deg,rgba(239,48,56,.115),rgba(255,255,255,.018) 55%,transparent);box-shadow:inset 3px 0 rgba(239,48,56,.68),inset 0 1px rgba(255,255,255,.065)}
+.ffk-rank-4{background:linear-gradient(105deg,rgba(197,204,213,.075),rgba(239,48,56,.045) 55%,transparent);box-shadow:inset 3px 0 rgba(197,204,213,.42)}
+@keyframes ffkRankSweep{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.ffk-rank-1:hover,.ffk-rank-2:hover,.ffk-rank-3:hover,.ffk-rank-4:hover{filter:brightness(1.13)}
+@media(prefers-reduced-motion:reduce){.ffk-rank-1{animation:none}}
