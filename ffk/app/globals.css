@@ -75,3 +75,20 @@ input:focus, select:focus, textarea:focus { border-color: rgba(239,48,56,.58); b
 .ffk-detail-stat::after{content:"";position:absolute;inset:-60% auto -60% -70%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent);animation:ffkStatShine 5s ease-in-out infinite;pointer-events:none}
 @keyframes ffkStatShine{0%,65%,100%{left:-70%}35%{left:140%}}
 @media(prefers-reduced-motion:reduce){.ffk-rank-1,.ffk-rank-2,.ffk-rank-3,.ffk-rank-4,.ffk-detail-stat::after{animation:none}}
+
+/* Fluid red-on-black motion for FFK leaderboard cards */
+.ffk-rank-1,.ffk-rank-2,.ffk-rank-3,.ffk-rank-4{
+  background-color:#09090d;
+  background-image:linear-gradient(115deg,rgba(239,48,56,.18) 0%,rgba(12,12,16,.96) 38%,rgba(239,48,56,.08) 68%,rgba(8,8,12,.98) 100%);
+  background-size:260% 100%;
+  animation:ffkRedFlow 8s cubic-bezier(.45,0,.55,1) infinite;
+  will-change:background-position,filter;
+  transition:box-shadow .35s ease,filter .35s ease,transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.ffk-rank-1{box-shadow:inset 3px 0 #ef3038,0 0 28px rgba(239,48,56,.10);animation-duration:6s}
+.ffk-rank-2{box-shadow:inset 3px 0 rgba(220,225,232,.7),0 0 18px rgba(239,48,56,.055);animation-duration:7.5s}
+.ffk-rank-3{box-shadow:inset 3px 0 rgba(239,48,56,.72);animation-duration:8.5s}
+.ffk-rank-4{box-shadow:inset 3px 0 rgba(190,196,205,.42);animation-duration:9.5s}
+@keyframes ffkRedFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.ffk-rank-1:hover,.ffk-rank-2:hover,.ffk-rank-3:hover,.ffk-rank-4:hover{filter:brightness(1.18);box-shadow:inset 3px 0 #ef3038,0 0 30px rgba(239,48,56,.16)}
+@media(prefers-reduced-motion:reduce){.ffk-rank-1,.ffk-rank-2,.ffk-rank-3,.ffk-rank-4{animation:none;will-change:auto}}
