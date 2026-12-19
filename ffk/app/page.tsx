@@ -144,14 +144,14 @@ export default function HomePage() {
                       >
                         <div className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-red-500/[0.10] blur-2xl transition-all duration-500 group-hover:bg-red-500/[0.22] group-hover:scale-150" />
                         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-400/45 to-transparent opacity-70" />
-                        <div className="relative flex items-center gap-1">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-400/20 bg-red-500/[0.10] text-red-300 transition-all duration-300 group-hover:border-red-300/40 group-hover:bg-red-500/[0.18] group-hover:shadow-[0_0_18px_rgba(239,68,68,.18)] sm:h-9 sm:w-9">
+                        <div className="relative flex items-center gap-2.5">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-red-400/20 bg-red-500/[0.10] text-red-300 transition-all duration-300 group-hover:border-red-300/40 group-hover:bg-red-500/[0.18] group-hover:shadow-[0_0_18px_rgba(239,68,68,.18)] sm:h-9 sm:w-9">
                             <Icon size={17} />
                           </div>
+                          <div className="min-w-0 text-[9px] font-bold uppercase leading-4 tracking-[.1em] text-white/45 sm:text-[10px] sm:tracking-[.12em]">{item.label}</div>
                         </div>
-                        <div className="relative mt-3 font-display text-2xl font-bold tracking-tight text-white sm:mt-4 sm:text-3xl">{item.value}</div>
-                        <div className="relative mt-1.5 text-[9px] font-bold uppercase leading-4 tracking-[.1em] text-white/45 sm:text-[10px] sm:tracking-[.12em]">{item.label}</div>
-                        <div className="relative mt-3 h-[2px] overflow-hidden rounded-full bg-white/[0.06]">
+                        <div className="relative mt-2.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{item.value}</div>
+                        <div className="relative mt-2.5 h-[2px] overflow-hidden rounded-full bg-white/[0.06]">
                           <motion.div
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
