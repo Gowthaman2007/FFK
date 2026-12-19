@@ -4,11 +4,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Users, Swords, Crosshair } from "lucide-react";
 import { NavBar } from "@/components/NavBar";
 import { LiveBadge } from "@/components/LiveBadge";
 import { useCurrentTournamentId } from "@/lib/hooks/useCurrentTournamentId";
 import { useLiveTournament } from "@/lib/hooks/useLiveTournament";
+
+function UsersIcon({ size = 17 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+}
+function SwordsIcon({ size = 17 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m14.5 17.5 3 3L21 17l-3-3M3 3l7.5 7.5M14 4l6-1-1 6-7.5 7.5-3-3L16 6"/><path d="m5 14-2 2 5 5 2-2"/></svg>;
+}
+function CrosshairIcon({ size = 17 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3"/></svg>;
+}
 
 export default function HomePage() {
   const [showIntro, setShowIntro] = useState(true);
@@ -91,9 +100,9 @@ export default function HomePage() {
 
                 <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
                   {[
-                    { label: "Registered teams", value: teams.length.toString(), icon: Users, accent: "TEAM ROSTER" },
-                    { label: "Matches done", value: completedMatches.toString(), icon: Swords, accent: "BATTLE RECORD" },
-                    { label: "Total eliminations", value: totalKills.toLocaleString("en-IN"), icon: Crosshair, accent: "ELIMINATION COUNT" },
+                    { label: "Registered teams", value: teams.length.toString(), icon: UsersIcon, accent: "TEAM ROSTER" },
+                    { label: "Matches done", value: completedMatches.toString(), icon: SwordsIcon, accent: "BATTLE RECORD" },
+                    { label: "Total eliminations", value: totalKills.toLocaleString("en-IN"), icon: CrosshairIcon, accent: "ELIMINATION COUNT" },
                   ].map((item, index) => {
                     const Icon = item.icon;
                     return (
@@ -109,7 +118,7 @@ export default function HomePage() {
                         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-400/45 to-transparent opacity-70" />
                         <div className="relative flex items-center justify-between gap-1">
                           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-400/20 bg-red-500/[0.10] text-red-300 transition-all duration-300 group-hover:border-red-300/40 group-hover:bg-red-500/[0.18] group-hover:shadow-[0_0_18px_rgba(239,68,68,.18)] sm:h-9 sm:w-9">
-                            <Icon size={17} strokeWidth={1.8} />
+                            <Icon size={17} />
                           </div>
                           <span className="hidden text-[8px] font-bold uppercase tracking-[.14em] text-red-200/35 sm:block">{item.accent}</span>
                         </div>
