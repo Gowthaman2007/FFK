@@ -38,7 +38,7 @@ export function LeaderboardTable({ rows, compact = false }: { rows: LeaderboardR
                   layout
                   layoutId={r.team_id}
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  className={`border-t border-white/[0.06] ${i === 0 ? "bg-gradient-to-r from-accent/10 via-transparent to-transparent" : i < 3 ? "bg-white/[0.018]" : ""}`}
+                  className={`border-t border-white/[0.06] ${i < 4 ? `ffk-rank-${i + 1}` : ""}`}
                 >
                   <td className="px-4 py-4 font-display font-bold text-lg">
                     <span className={i === 0 ? "drop-shadow-[0_0_10px_rgba(255,209,102,.25)]" : ""}>
@@ -71,9 +71,7 @@ export function LeaderboardTable({ rows, compact = false }: { rows: LeaderboardR
               layout
               layoutId={`m-${r.team_id}`}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className={`glass rounded-2xl p-4 flex items-center justify-between gap-3 ${
-                i === 0 ? "border-accent/25 bg-accent/[0.055]" : ""
-              }`}
+              className={`glass rounded-2xl p-4 flex items-center justify-between gap-3 ${i < 4 ? `ffk-rank-${i + 1}` : ""}`}
             >
               <div className="min-w-0">
                 <div className="font-display font-bold text-lg truncate">
