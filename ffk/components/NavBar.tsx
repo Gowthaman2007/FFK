@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/live", label: "Live" },
@@ -9,6 +10,7 @@ const links = [
 ];
 
 export function NavBar() {
+  const pathname = usePathname();
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#07080c]/80 backdrop-blur-2xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
@@ -19,12 +21,15 @@ export function NavBar() {
           <span className="font-display text-xl font-bold tracking-[.12em] text-white sm:text-2xl">FFK <span className="text-gradient">WARS</span></span>
         </Link>
         <nav className="flex items-center gap-0.5 overflow-x-auto text-xs font-bold uppercase tracking-[.12em] text-white/55 sm:gap-2 sm:text-sm">
-          {links.map((item) => (
-            <Link key={item.href} href={item.href} className={`whitespace-nowrap rounded-lg px-3 py-2.5 hover:bg-red-500/[0.10] hover:text-white ${item.label === "Leaderboard" ? "border border-red-500/20 bg-red-500/[0.06] text-red-200 shadow-[0_0_18px_rgba(239,48,56,.08)]" : ""}`}>
+          {links.map((item) => {
+            const isActive = item.label === "Leaderboard" ? pathname === "/live" : item.label === "Live" ? false : pathname === item.href || pathname.startsWith(item.href + "/");
+            return (
+            <Link key={item.label} href={item.href} aria-current={isActive ? "page" : undefined} className={`whitespace-nowrap rounded-lg border px-3 py-2.5 transition-all duration-300 hover:border-red-500/20 hover:bg-red-500/[0.10] hover:text-white ${isActive ? "border-red-500/25 bg-red-500/[0.09] text-red-200 shadow-[0_0_18px_rgba(239,48,56,.10)]" : "border-transparent"}`}>
               {item.label === "Live" && <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-red-500 align-middle shadow-[0_0_10px_rgba(239,68,68,.9)]" />}
               {item.label}
             </Link>
-          ))}
+            );
+          })}
         </nav>
       </div>
     </header>
