@@ -47,17 +47,20 @@ export default function CustomCursor() {
 
     const down = () => cursor.classList.add("is-down");
     const up = () => cursor.classList.remove("is-down");
+    const loading = () => cursor.classList.add("is-wait");
 
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerleave", leave);
     document.addEventListener("pointerdown", down);
     document.addEventListener("pointerup", up);
+    window.addEventListener("beforeunload", loading);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", leave);
       document.removeEventListener("pointerdown", down);
       document.removeEventListener("pointerup", up);
+      window.removeEventListener("beforeunload", loading);
       cursor.remove();
     };
   }, []);
