@@ -36,7 +36,7 @@ export default function MatchesPage() {
               <p className="mt-3 max-w-xl text-sm leading-6 text-white/50">Every round. Every result. Every point. Explore each match to see team placements, eliminations and points earned.</p>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:min-w-[270px]">
-              {[{label:"Total matches",value:matches.length},{label:"Completed",value:completed},{label:"Total eliminations",value:totalKills},{label:"Points awarded",value:totalPoints}].map((stat,index)=><motion.div key={stat.label} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.12+index*.07}} className="rounded-xl border border-white/[.07] bg-black/35 p-3"><div className="font-display text-2xl font-black text-white">{stat.value}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[.13em] text-white/35">{stat.label}</div></motion.div>)}
+              {[{label:"Total matches",value:matches.length},{label:"Completed",value:completed},{label:"Total eliminations",value:totalKills},{label:"Points awarded",value:totalPoints}].map((stat,index)=><motion.div key={stat.label} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.12+index*.07}} className="ffk-card rounded-xl border border-white/[.07] bg-black/35 p-3"><div className="font-display text-2xl font-black text-white">{stat.value}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[.13em] text-white/35">{stat.label}</div></motion.div>)}
             </div>
           </div>
           {live > 0 && <div className="relative mt-6 inline-flex items-center gap-2 rounded-lg border border-red-400/25 bg-red-500/10 px-3 py-2 text-xs font-bold uppercase tracking-wider text-red-300"><span className="h-2 w-2 animate-pulse rounded-full bg-red-400" /> {live} match{live === 1 ? "" : "es"} live now</div>}
@@ -57,7 +57,7 @@ export default function MatchesPage() {
               const kills = mResults.reduce((sum,r)=>sum+r.kills,0);
               const points = mResults.reduce((sum,r)=>sum+r.total_points,0);
               return (
-                <motion.section key={m.id} layout initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:Math.min(index*.045,.35),type:"spring",stiffness:180,damping:22}} className={`group relative overflow-hidden rounded-2xl border bg-[#0d0d12]/95 transition-colors duration-300 ${isOpen ? "border-red-500/30 shadow-[0_16px_45px_rgba(239,48,56,.09)]" : "border-white/[.075] hover:border-red-500/20"}`}>
+                <motion.section key={m.id} layout initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:Math.min(index*.045,.35),type:"spring",stiffness:180,damping:22}} className={`ffk-card group relative overflow-hidden rounded-2xl border bg-[#0d0d12]/95 transition-colors duration-300 ${isOpen ? "border-red-500/30 shadow-[0_16px_45px_rgba(239,48,56,.13)]" : "border-white/[.075] hover:border-red-500/35"}`}>
                   <div className={`pointer-events-none absolute inset-y-0 left-0 w-[2px] ${m.status === "live" ? "bg-red-400 shadow-[0_0_16px_#ef3038]" : "bg-white/10"}`} />
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpenMatch(isOpen ? null : m.id)} className="relative flex w-full flex-col gap-4 px-4 py-4 text-left sm:flex-row sm:items-center sm:justify-between sm:px-6">
                     <div className="flex min-w-0 items-center gap-4">
