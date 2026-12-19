@@ -100,9 +100,9 @@ export default function HomePage() {
 
                 <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
                   {[
-                    { label: "Registered teams", value: teams.length.toString(), icon: UsersIcon, accent: "TEAM ROSTER" },
-                    { label: "Matches done", value: completedMatches.toString(), icon: SwordsIcon, accent: "BATTLE RECORD" },
-                    { label: "Total eliminations", value: totalKills.toLocaleString("en-IN"), icon: CrosshairIcon, accent: "ELIMINATION COUNT" },
+                    { label: "Registered teams", value: teams.length.toString(), icon: UsersIcon },
+                    { label: "Matches done", value: completedMatches.toString(), icon: SwordsIcon },
+                    { label: "Total eliminations", value: totalKills.toLocaleString("en-IN"), icon: CrosshairIcon },
                   ].map((item, index) => {
                     const Icon = item.icon;
                     return (
@@ -112,15 +112,14 @@ export default function HomePage() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.48, delay: 0.12 + index * 0.09, ease: [0.22, 1, 0.36, 1] }}
                         whileHover={{ y: -5, scale: 1.025, transition: { duration: 0.22 } }}
-                        className="group relative isolate overflow-hidden rounded-xl border border-red-500/[0.16] bg-[linear-gradient(145deg,rgba(38,17,20,.78),rgba(12,12,16,.94)_65%)] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,.045)] transition-colors duration-300 hover:border-red-400/40 hover:shadow-[0_14px_35px_rgba(0,0,0,.32),0_0_24px_rgba(220,38,38,.09)] sm:p-4"
+                        className="group relative isolate overflow-hidden ffk-card rounded-xl border border-red-500/[0.16] bg-[linear-gradient(145deg,rgba(38,17,20,.78),rgba(12,12,16,.94)_65%)] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,.045)] transition-colors duration-300 hover:border-red-400/40 hover:shadow-[0_14px_35px_rgba(0,0,0,.32),0_0_24px_rgba(220,38,38,.09)] sm:p-4"
                       >
                         <div className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-red-500/[0.10] blur-2xl transition-all duration-500 group-hover:bg-red-500/[0.22] group-hover:scale-150" />
                         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-400/45 to-transparent opacity-70" />
-                        <div className="relative flex items-center justify-between gap-1">
+                        <div className="relative flex items-center gap-1">
                           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-400/20 bg-red-500/[0.10] text-red-300 transition-all duration-300 group-hover:border-red-300/40 group-hover:bg-red-500/[0.18] group-hover:shadow-[0_0_18px_rgba(239,68,68,.18)] sm:h-9 sm:w-9">
                             <Icon size={17} />
                           </div>
-                          <span className="hidden text-[8px] font-bold uppercase tracking-[.14em] text-red-200/35 sm:block">{item.accent}</span>
                         </div>
                         <div className="relative mt-3 font-display text-2xl font-bold tracking-tight text-white sm:mt-4 sm:text-3xl">{item.value}</div>
                         <div className="relative mt-1.5 text-[9px] font-bold uppercase leading-4 tracking-[.1em] text-white/45 sm:text-[10px] sm:tracking-[.12em]">{item.label}</div>
