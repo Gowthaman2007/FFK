@@ -46,7 +46,7 @@ export default function TeamsPage() {
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/50 sm:text-base">
                 Every squad. Every point. One battlefield. Track team standings and tournament performance as the action unfolds.
               </p>
-              {tournament && <p className="mt-4 text-xs font-semibold uppercase tracking-[.16em] text-white/35">{tournament.name} <span className="mx-2 text-red-400">/</span> {tournament.status}</p>}
+              {tournament && <p className="mt-5 inline-flex max-w-full items-center gap-2 rounded-lg border border-red-500/25 bg-red-500/[.07] px-3 py-2 text-xs font-black uppercase tracking-[.16em] shadow-[0_0_24px_rgba(239,48,56,.08)]"><span className="text-gradient">{tournament.name}</span> <span className="mx-2 text-red-400">/</span> <span className="text-white/55">{tournament.status}</span></p>}
             </div>
             <div className="grid min-w-[250px] grid-cols-2 gap-2 sm:gap-3">
               <div className="glass rounded-xl p-4"><div className="font-display text-3xl font-bold">{teams.length}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[.16em] text-white/35">Squads entered</div></div>
