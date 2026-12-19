@@ -47,7 +47,7 @@ export default function HomePage() {
   const topTeams = leaderboard.slice(0, 3);
 
   return (
-    <main className="min-h-screen overflow-hidden">
+    <main className="min-h-screen overflow-x-hidden">
       {showIntro && (
         <div className="fixed inset-0 z-[9999] bg-black">
           <div className="absolute inset-0 flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-black">
@@ -71,7 +71,7 @@ export default function HomePage() {
 
       <NavBar />
 
-      <section className="relative isolate mx-auto flex h-[calc(100svh-4.5rem)] min-h-[620px] max-h-[900px] max-w-7xl items-center overflow-hidden px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <section className="relative isolate mx-auto flex min-h-[calc(100svh-4.5rem)] h-auto max-w-7xl items-center overflow-visible px-4 py-8 sm:px-6 sm:py-9 lg:px-8">
         <div className="pointer-events-none absolute -left-44 top-0 -z-10 h-[30rem] w-[30rem] rounded-full bg-red-950/25 blur-[130px]" />
         <div className="pointer-events-none absolute -right-36 top-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-red-950/[0.16] blur-[120px]" />
 
