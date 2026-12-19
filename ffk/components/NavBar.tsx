@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const links = [
   { href: "/live", label: "Live" },
+  { href: "/live", label: "Leaderboard" },
   { href: "/teams", label: "Teams" },
   { href: "/matches", label: "Matches" },
   { href: "/history", label: "History" },
@@ -19,7 +20,7 @@ export function NavBar() {
         </Link>
         <nav className="flex items-center gap-0.5 overflow-x-auto text-xs font-bold uppercase tracking-[.12em] text-white/55 sm:gap-2 sm:text-sm">
           {links.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap rounded-lg px-3 py-2.5 hover:bg-white/[0.06] hover:text-white">
+            <Link key={item.href} href={item.href} className={`whitespace-nowrap rounded-lg px-3 py-2.5 hover:bg-red-500/[0.10] hover:text-white ${item.label === "Leaderboard" ? "border border-red-500/20 bg-red-500/[0.06] text-red-200 shadow-[0_0_18px_rgba(239,48,56,.08)]" : ""}`}>
               {item.label === "Live" && <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-red-500 align-middle shadow-[0_0_10px_rgba(239,68,68,.9)]" />}
               {item.label}
             </Link>
