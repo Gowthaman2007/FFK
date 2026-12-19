@@ -65,3 +65,13 @@ input:focus, select:focus, textarea:focus { border-color: rgba(239,48,56,.58); b
 @keyframes ffkRankSweep{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .ffk-rank-1:hover,.ffk-rank-2:hover,.ffk-rank-3:hover,.ffk-rank-4:hover{filter:brightness(1.13)}
 @media(prefers-reduced-motion:reduce){.ffk-rank-1{animation:none}}
+
+/* Moving light sweep contained within the top-four leaderboard boxes */
+.ffk-rank-1,.ffk-rank-2,.ffk-rank-3,.ffk-rank-4{position:relative;background-size:220% 100%;animation:ffkRankSweep 6s ease-in-out infinite}
+.ffk-rank-2{animation-duration:7.5s;animation-delay:-1.5s}
+.ffk-rank-3{animation-duration:8.5s;animation-delay:-2.5s}
+.ffk-rank-4{animation-duration:9.5s;animation-delay:-3.5s}
+.ffk-detail-stat{position:relative;overflow:hidden}
+.ffk-detail-stat::after{content:"";position:absolute;inset:-60% auto -60% -70%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent);animation:ffkStatShine 5s ease-in-out infinite;pointer-events:none}
+@keyframes ffkStatShine{0%,65%,100%{left:-70%}35%{left:140%}}
+@media(prefers-reduced-motion:reduce){.ffk-rank-1,.ffk-rank-2,.ffk-rank-3,.ffk-rank-4,.ffk-detail-stat::after{animation:none}}
