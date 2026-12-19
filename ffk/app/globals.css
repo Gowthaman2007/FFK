@@ -210,3 +210,75 @@ input:focus,select:focus,textarea:focus{
   box-shadow:0 0 0 3px rgba(130,20,34,.09);
 }
 tbody tr:hover{background:rgba(115,20,32,.075)}
+
+
+/* FFK WARS final accent: true red hue, kept dark against AMOLED black. */
+:root {
+  --ffk-red: #d20b20;
+  --ffk-orange: #d20b20;
+  --ffk-accent: #d20b20;
+  --ffk-card-top: #12080a;
+  --ffk-card-mid: #090709;
+  --ffk-card-bottom: #030304;
+  --ffk-card-border: rgba(210, 11, 32, .22);
+  --ffk-card-glow: rgba(210, 11, 32, .12);
+}
+::selection { background: rgba(210, 11, 32, .42); color: #fff; }
+a:hover, button:hover:not(:disabled) { color: #ff263d; }
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(210, 11, 32, .62);
+  box-shadow: 0 0 0 3px rgba(210, 11, 32, .12);
+}
+
+/* Subtle pointer-tracking light: follows the cursor only while over a card. */
+.glass, .ffk-card,
+:where(div,section,article,aside)[class*="rounded-"][class*="border"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.glass::before, .ffk-card::before,
+:where(div,section,article,aside)[class*="rounded-"][class*="border"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    250px circle at var(--ffk-mouse-x, 50%) var(--ffk-mouse-y, 50%),
+    rgba(210, 11, 32, .13),
+    rgba(210, 11, 32, .035) 42%,
+    transparent 72%
+  );
+  transition: opacity .22s ease;
+}
+.glass:hover::before, .ffk-card:hover::before,
+:where(div,section,article,aside)[class*="rounded-"][class*="border"]:hover::before {
+  opacity: 1;
+}
+.glass:hover, .ffk-card:hover,
+:where(div,section,article,aside)[class*="rounded-"][class*="border"]:hover {
+  border-color: rgba(210, 11, 32, .38);
+  box-shadow: 0 14px 38px rgba(0,0,0,.52), 0 0 18px rgba(210,11,32,.10);
+  transform: translateY(-2px);
+  filter: none;
+}
+.glass > *, .ffk-card > *,
+:where(div,section,article,aside)[class*="rounded-"][class*="border"] > * {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: none) {
+  .glass:hover, .ffk-card:hover,
+  :where(div,section,article,aside)[class*="rounded-"][class*="border"]:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass, .ffk-card,
+  :where(div,section,article,aside)[class*="rounded-"][class*="border"] {
+    transition: none !important;
+  }
+}
