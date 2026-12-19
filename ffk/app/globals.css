@@ -146,3 +146,67 @@ input:focus, select:focus, textarea:focus { border-color: rgba(239,48,56,.58); b
 @media(prefers-reduced-motion:reduce){
   :where(div,section,article,aside)[class*="rounded-"][class*="border"]{transition:none}
 }
+
+
+/* Final FFK AMOLED palette override — deep black surfaces with restrained dark red */
+:root{
+  --ffk-bg:#030304;
+  --ffk-panel:rgba(8,7,9,.96);
+  --ffk-panel-strong:rgba(13,8,10,.98);
+  --ffk-line:rgba(105,35,43,.30);
+  --ffk-red:#a91f2b;
+  --ffk-orange:#b52a35;
+  --ffk-silver:#aeb2ba;
+  --ffk-text:#f4f2f3;
+  --ffk-muted:rgba(225,220,222,.52);
+  --ffk-card-top:#160b0e;
+  --ffk-card-mid:#0b080a;
+  --ffk-card-bottom:#050506;
+  --ffk-card-border:rgba(105,35,43,.28);
+  --ffk-card-glow:rgba(145,20,34,.10);
+}
+html,body{
+  background-color:#030304;
+}
+body{
+  background-image:
+    radial-gradient(850px 480px at 8% -8%,rgba(125,18,31,.075),transparent 60%),
+    radial-gradient(760px 460px at 92% 5%,rgba(80,15,24,.045),transparent 62%),
+    linear-gradient(180deg,#050405 0%,#030304 58%,#020203 100%);
+}
+body::before{opacity:.10}
+.glass,.ffk-card{
+  background-color:#080608;
+  background-image:linear-gradient(145deg,rgba(95,17,29,.12),rgba(12,9,11,.94) 48%,rgba(4,4,5,.98));
+  border-color:rgba(105,35,43,.28);
+  box-shadow:0 14px 38px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.018);
+}
+.glass:hover,.ffk-card:hover{
+  border-color:rgba(145,42,53,.42);
+  box-shadow:0 18px 42px rgba(0,0,0,.55),0 0 20px rgba(135,20,34,.09),inset 0 1px 0 rgba(255,255,255,.025);
+  filter:brightness(1.025);
+}
+.glass::after,.ffk-card::after{
+  background:linear-gradient(112deg,transparent 18%,rgba(160,35,48,.045) 46%,transparent 72%);
+}
+:where(div,section,article,aside)[class*="rounded-"][class*="border"]{
+  background-color:#070607;
+  background-image:linear-gradient(155deg,#160b0e 0%,#0b080a 43%,#050506 100%);
+  border-color:rgba(105,35,43,.28);
+  box-shadow:0 12px 34px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.018);
+}
+:where(div,section,article,aside)[class*="rounded-"][class*="border"]:hover{
+  border-color:rgba(145,42,53,.40);
+  box-shadow:0 16px 38px rgba(0,0,0,.56),0 0 16px rgba(135,20,34,.085);
+  filter:brightness(1.025);
+}
+input,select,textarea{
+  background-color:#080708;
+  border-color:rgba(105,35,43,.30);
+}
+input:focus,select:focus,textarea:focus{
+  background-color:#0b080a;
+  border-color:rgba(155,43,55,.52);
+  box-shadow:0 0 0 3px rgba(130,20,34,.09);
+}
+tbody tr:hover{background:rgba(115,20,32,.075)}
