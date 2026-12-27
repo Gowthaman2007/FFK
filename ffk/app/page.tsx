@@ -71,6 +71,23 @@ export default function HomePage() {
 
       <NavBar />
 
+      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8" aria-label="Today's tournament announcement">
+        <div className="relative overflow-hidden rounded-2xl border border-red-500/30 bg-[linear-gradient(110deg,rgba(80,12,18,.88),rgba(18,12,16,.96)_58%,rgba(35,12,16,.9))] p-5 shadow-[0_18px_55px_rgba(120,12,22,.16)] sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-7 sm:py-6">
+          <div className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full bg-red-600/15 blur-3xl" />
+          <div className="relative">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-red-300/25 bg-red-500/10 px-3 py-1 text-[10px] font-extrabold tracking-[.2em] text-red-200">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-red-400" />
+              TODAY · 27 DECEMBER 2026
+            </div>
+            <h2 className="font-display text-xl font-bold uppercase tracking-wide text-white sm:text-2xl">FFK E-SPORTS GUILD WAR <span className="text-red-300">— SEASON 14 SET A</span></h2>
+            <p className="mt-2 text-sm text-white/55">Tournament announcement · Streaming on FFK Prasanth&apos;s YouTube channel</p>
+          </div>
+          <a href="https://www.youtube.com/live/-zFgblXbANQ?si=rig_Cf0OPG9ucUbx" target="_blank" rel="noopener noreferrer" className="relative mt-4 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-xs font-extrabold tracking-[.12em] text-white transition hover:bg-red-500 hover:shadow-[0_0_28px_rgba(239,68,68,.28)] sm:mt-0">
+            WATCH TOURNAMENT <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
       <section className="relative isolate mx-auto flex min-h-[calc(100svh-4.5rem)] h-auto max-w-7xl items-center overflow-visible px-4 py-8 sm:px-6 sm:py-9 lg:px-8">
         <div className="pointer-events-none absolute -left-44 top-0 -z-10 h-[30rem] w-[30rem] rounded-full bg-red-950/25 blur-[130px]" />
         <div className="pointer-events-none absolute -right-36 top-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-red-950/[0.16] blur-[120px]" />
